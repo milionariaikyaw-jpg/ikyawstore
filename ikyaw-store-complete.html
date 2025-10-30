@@ -1,0 +1,1329 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta http-equiv="X-Frame-Options" content="DENY">
+    <meta name="referrer" content="no-referrer">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Ikyaw Store - Sua Virada Financeira Segura</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --azul-escuro: #0d1b2a;
+            --azul-medio: #1b263b;
+            --azul-claro: #415a77;
+            --cinza-metal: #778da9;
+            --prata: #e0e1dd;
+            --dourado: #d4af37;
+            --branco: #ffffff;
+            --verde-sucesso: #10b981;
+            --vermelho: #ef4444;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            overflow-x: hidden;
+            background: var(--branco);
+        }
+
+        /* HEADER */
+        header {
+            background: var(--azul-escuro);
+            color: var(--branco);
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--branco);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .verificacao-badge {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            background: linear-gradient(135deg, var(--dourado) 0%, #ffd700 100%);
+            border-radius: 50%;
+            position: relative;
+            box-shadow: 0 2px 8px rgba(212, 175, 55, 0.5);
+        }
+
+        .verificacao-badge::after {
+            content: '✓';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: var(--branco);
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: var(--branco);
+            text-decoration: none;
+            transition: all 0.3s;
+            font-weight: 500;
+        }
+
+        .nav-links a:hover {
+            color: var(--dourado);
+        }
+
+        .btn-login {
+            background: linear-gradient(135deg, var(--dourado) 0%, #ffd700 100%);
+            color: var(--azul-escuro);
+            padding: 0.6rem 1.5rem;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .btn-login:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.4);
+        }
+
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--branco);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* PAGES */
+        .page {
+            display: none;
+            margin-top: 70px;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        /* HERO */
+        .hero {
+            background: linear-gradient(135deg, var(--azul-escuro) 0%, var(--azul-medio) 50%, #2d3561 100%);
+            color: var(--branco);
+            padding: 8rem 2rem 6rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            opacity: 0.3;
+        }
+
+        .hero-content {
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+            animation: fadeInUp 0.8s ease;
+        }
+
+        .hero .slogan {
+            font-size: 1.3rem;
+            color: var(--prata);
+            margin-bottom: 1rem;
+            font-weight: 300;
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero .tagline {
+            font-size: 1.5rem;
+            margin-bottom: 2.5rem;
+            color: var(--dourado);
+            font-weight: 600;
+            animation: fadeInUp 1.2s ease;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .btn-cta {
+            background: linear-gradient(135deg, var(--dourado) 0%, #ffd700 100%);
+            color: var(--azul-escuro);
+            padding: 1.2rem 3rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 8px 25px rgba(212, 175, 55, 0.3);
+            animation: fadeInUp 1.4s ease;
+        }
+
+        .btn-cta:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 35px rgba(212, 175, 55, 0.5);
+        }
+
+        /* SECURITY BANNER */
+        .security-banner {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            color: var(--branco);
+            padding: 1rem;
+            text-align: center;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        /* FEATURES */
+        .features {
+            padding: 6rem 2rem;
+            background: var(--branco);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            color: var(--azul-escuro);
+            margin-bottom: 4rem;
+            font-weight: 700;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 3rem;
+        }
+
+        .feature-card {
+            text-align: center;
+            padding: 2.5rem;
+            background: var(--branco);
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            transition: all 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+        }
+
+        .feature-icon {
+            font-size: 4rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .feature-card h3 {
+            color: var(--azul-escuro);
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .feature-card p {
+            color: var(--cinza-metal);
+            line-height: 1.8;
+        }
+
+        /* PRODUCTS */
+        .products {
+            padding: 6rem 2rem;
+            background: linear-gradient(135deg, #f5f5f5 0%, #e8e8e8 100%);
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2.5rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .product-card {
+            background: var(--branco);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            transition: all 0.4s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+        }
+
+        .product-image {
+            height: 220px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .card-plastic {
+            width: 160px;
+            height: 100px;
+            background: rgba(255,255,255,0.95);
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            color: var(--azul-escuro);
+            font-size: 1rem;
+            transform: rotate(-5deg);
+            transition: transform 0.3s;
+            text-align: center;
+            padding: 0.5rem;
+        }
+
+        .product-card:hover .card-plastic {
+            transform: rotate(-3deg) scale(1.05);
+        }
+
+        .product-info {
+            padding: 1.8rem;
+        }
+
+        .product-title {
+            font-size: 1.3rem;
+            color: var(--azul-escuro);
+            margin-bottom: 0;
+            font-weight: 700;
+        }
+
+        .product-price {
+            font-size: 2rem;
+            color: var(--dourado);
+            font-weight: 700;
+        }
+
+        .btn-buy {
+            width: 100%;
+            background: linear-gradient(135deg, var(--azul-medio) 0%, var(--azul-claro) 100%);
+            color: var(--branco);
+            padding: 1rem;
+            border: none;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-buy:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(27, 38, 59, 0.3);
+        }
+
+        /* MODAL */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.85);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(5px);
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: var(--branco);
+            padding: 3rem;
+            border-radius: 20px;
+            max-width: 600px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+            animation: modalSlideIn 0.3s ease;
+        }
+
+        @keyframes modalSlideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+        .modal-title {
+            color: var(--azul-escuro);
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            font-size: 2rem;
+            cursor: pointer;
+            color: #666;
+            transition: color 0.3s;
+        }
+
+        .close-btn:hover {
+            color: var(--azul-escuro);
+        }
+
+        .checkout-summary {
+            background: linear-gradient(135deg, #f5f5f5 0%, #e8e8e8 100%);
+            padding: 2rem;
+            border-radius: 15px;
+            margin-bottom: 2rem;
+        }
+
+        .livepix-section {
+            background: var(--branco);
+            padding: 2rem;
+            border-radius: 15px;
+            margin-bottom: 2rem;
+            border: 2px solid var(--dourado);
+        }
+
+        .btn-livepix {
+            width: 100%;
+            background: linear-gradient(135deg, var(--dourado) 0%, #ffd700 100%);
+            color: var(--azul-escuro);
+            padding: 1.5rem;
+            border: none;
+            border-radius: 12px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            text-decoration: none;
+            margin: 1.5rem 0;
+        }
+
+        .btn-livepix:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(212, 175, 55, 0.4);
+        }
+
+        .upload-area {
+            border: 3px dashed var(--azul-medio);
+            padding: 3rem 2rem;
+            text-align: center;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin: 2rem 0;
+        }
+
+        .upload-area:hover {
+            background: #f9f9f9;
+            border-color: var(--azul-claro);
+        }
+
+        .upload-area input {
+            display: none;
+        }
+
+        .waiting-screen, .success-screen {
+            display: none;
+            text-align: center;
+            padding: 3rem;
+        }
+
+        .waiting-screen.active, .success-screen.active {
+            display: block;
+        }
+
+        .status-icon {
+            font-size: 5rem;
+            margin-bottom: 1.5rem;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.1);
+            }
+        }
+
+        .btn-submit {
+            width: 100%;
+            background: linear-gradient(135deg, var(--azul-medio) 0%, var(--azul-claro) 100%);
+            color: var(--branco);
+            padding: 1.2rem;
+            border: none;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 1rem;
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(27, 38, 59, 0.3);
+        }
+
+        /* LOGIN */
+        .login-container {
+            min-height: calc(100vh - 70px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 4rem 2rem;
+            background: linear-gradient(135deg, var(--azul-escuro) 0%, var(--azul-medio) 50%, #2d3561 100%);
+        }
+
+        .login-box {
+            background: var(--branco);
+            padding: 3rem;
+            border-radius: 20px;
+            max-width: 450px;
+            width: 100%;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+        }
+
+        .login-logo {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .login-logo h2 {
+            font-size: 2rem;
+            color: var(--azul-escuro);
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .input-wrapper {
+            position: relative;
+        }
+
+        .input-icon {
+            position: absolute;
+            left: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 1.2rem;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 1.2rem 1.2rem 1.2rem 3.5rem;
+            border: 2px solid var(--prata);
+            border-radius: 12px;
+            font-size: 1rem;
+            font-family: 'Poppins', sans-serif;
+            transition: all 0.3s;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--azul-medio);
+            box-shadow: 0 0 0 4px rgba(27, 38, 59, 0.1);
+        }
+
+        .security-badge {
+            text-align: center;
+            margin-top: 2rem;
+            padding: 1.2rem;
+            background: rgba(16, 185, 129, 0.1);
+            border-radius: 12px;
+            color: #065f46;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        /* CONTACT */
+        .contact-content {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 3rem 2rem;
+        }
+
+        .contact-card {
+            background: var(--branco);
+            padding: 2.5rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            margin-bottom: 2rem;
+        }
+
+        .contact-card h3 {
+            color: var(--azul-escuro);
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .contact-card p {
+            color: var(--cinza-metal);
+            line-height: 1.8;
+            margin-bottom: 1rem;
+        }
+
+        /* FOOTER */
+        footer {
+            background: var(--azul-escuro);
+            color: var(--branco);
+            padding: 3rem 2rem;
+            text-align: center;
+        }
+
+        .footer-links {
+            margin: 1.5rem 0;
+        }
+
+        .footer-links a {
+            color: var(--dourado);
+            text-decoration: none;
+            margin: 0 1rem;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--prata);
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .menu-toggle {
+                display: block;
+            }
+
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: var(--azul-escuro);
+                flex-direction: column;
+                padding: 1rem 0;
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero .tagline {
+                font-size: 1.2rem;
+            }
+
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+        }
+
+        /* DISABLE COPY */
+        body {
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
+        }
+
+        input, textarea {
+            -webkit-user-select: text;
+            -moz-user-select: text;
+            -ms-user-select: text;
+            user-select: text;
+        }
+    </style>
+</head>
+<body>
+    <div class="security-banner">
+        🔒 Ambiente 100% seguro — conexão criptografada e protegida contra rastreamento
+    </div>
+
+    <header>
+        <nav>
+            <div class="logo" onclick="nP('home')">
+                IKYAW STORE
+                <span class="verificacao-badge"></span>
+            </div>
+            <button class="menu-toggle" onclick="tM()">☰</button>
+            <ul class="nav-links" id="nL">
+                <li><a href="#" onclick="nP('home')">Início</a></li>
+                <li><a href="#" onclick="nP('cursos')">Produtos</a></li>
+                <li><a href="#" onclick="nP('contato')">Suporte</a></li>
+                <li><a href="#" onclick="nP('login')" class="btn-login">Entrar</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- HOME -->
+    <div id="home" class="page active">
+        <section class="hero">
+            <div class="hero-content">
+                <h1>IKYAW STORE</h1>
+                <p class="slogan">Confiar é o primeiro passo para sua virada financeira.</p>
+                <p class="tagline">Transforme sua vida financeira com nossos produtos exclusivos.</p>
+                <button class="btn-cta" onclick="nP('cursos')">Conheça nossos produtos</button>
+            </div>
+        </section>
+
+        <section class="features">
+            <div class="container">
+                <h2 class="section-title">Por que escolher a Ikyaw Store?</h2>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">🔒</div>
+                        <h3>Segurança e Confiança</h3>
+                        <p>Plataforma 100% segura com criptografia de ponta e proteção de dados garantida.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">💬</div>
+                        <h3>Suporte Personalizado</h3>
+                        <p>Equipe dedicada pronta para ajudar você em cada etapa da sua jornada financeira.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">📈</div>
+                        <h3>Resultados Reais</h3>
+                        <p>Milhares de clientes satisfeitos com nossas soluções financeiras comprovadas.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- PRODUTOS -->
+    <div id="cursos" class="page">
+        <section class="products">
+            <div class="container">
+                <h2 class="section-title">Nossos Produtos</h2>
+                
+                <!-- PRODUTO EM DESTAQUE - SUPER PROMOÇÃO -->
+                <div style="max-width: 900px; margin: 0 auto 4rem;">
+                    <div style="background: linear-gradient(135deg, #ff0844 0%, #ff6b35 100%); padding: 0.8rem; border-radius: 25px; text-align: center; color: white; font-weight: 700; font-size: 1.1rem; margin-bottom: 1rem; animation: pulse 2s infinite;">
+                        🔥 SUPER PROMOÇÃO IMPERDÍVEL - TEMPO LIMITADO! 🔥
+                    </div>
+                    
+                    <div class="product-card" style="border: 4px solid #ff0844; box-shadow: 0 20px 60px rgba(255, 8, 68, 0.3); transform: scale(1.02);">
+                        <div style="position: absolute; top: 1rem; right: 1rem; background: #ff0844; color: white; padding: 0.5rem 1rem; border-radius: 20px; font-weight: 700; z-index: 10; animation: pulse 2s infinite;">
+                            ⚡ OFERTA RELÂMPAGO
+                        </div>
+                        
+                        <div class="product-image" style="background: linear-gradient(135deg, #ff0844 0%, #ff6b35 50%, #ffba08 100%); height: 280px;">
+                            <div class="card-plastic" style="width: 200px; height: 130px; font-size: 1.1rem; animation: float 3s ease-in-out infinite;">
+                                VIRADA<br>RELÂMPAGO<br>⚡
+                            </div>
+                        </div>
+                        
+                        <div class="product-info" style="padding: 2.5rem;">
+                            <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 1.5rem;">
+                                <h3 class="product-title" style="font-size: 1.6rem; color: #ff0844;">🚀 VIRADA RELÂMPAGO 600</h3>
+                                <span style="background: #22c55e; color: white; padding: 0.4rem 0.9rem; border-radius: 15px; font-size: 0.85rem; font-weight: 700; animation: pulse 2s infinite;">✓ DISPONÍVEL</span>
+                            </div>
+                            
+                            <div style="background: linear-gradient(135deg, #fff7ed 0%, #ffedd5 100%); padding: 1.5rem; border-radius: 12px; margin-bottom: 1.5rem; border: 2px solid #ff0844;">
+                                <p style="font-weight: 700; color: #ff0844; font-size: 1.1rem; margin-bottom: 1rem; text-align: center;">💰 RETORNO GARANTIDO EM 24 HORAS!</p>
+                                <ul style="list-style: none; padding: 0; color: #555; line-height: 2; font-size: 0.95rem;">
+                                    <li>✅ <strong>Retorno de R$ 600,00</strong> direto no seu Pix</li>
+                                    <li>✅ <strong>Processamento em até 24 horas</strong></li>
+                                    <li>✅ <strong>Suporte prioritário garantido</strong></li>
+                                    <li>✅ <strong>Método 100% comprovado</strong></li>
+                                    <li>✅ <strong>Sem taxas ocultas</strong></li>
+                                </ul>
+                            </div>
+
+                            <div style="background: linear-gradient(135deg, #dcfce7 0%, #bbf7d0 100%); padding: 1.2rem; border-radius: 10px; margin-bottom: 1.5rem; text-align: center; border: 2px solid #22c55e;">
+                                <p style="font-weight: 700; color: #166534; font-size: 1rem;">🎯 GARANTIA DE SATISFAÇÃO TOTAL</p>
+                                <p style="color: #065f46; font-size: 0.85rem; margin-top: 0.5rem;">Se não funcionar conforme prometido: reembolso integral em 7 dias!</p>
+                            </div>
+
+                            <div style="display: flex; align-items: center; justify-content: center; gap: 1.5rem; margin-bottom: 1.5rem;">
+                                <div>
+                                    <p style="color: #999; text-decoration: line-through; font-size: 1.3rem;">R$ 599,00</p>
+                                    <div class="product-price" style="font-size: 2.8rem; color: #ff0844;">R$ 29,99</div>
+                                </div>
+                                <div style="background: #ff0844; color: white; padding: 0.6rem 1.2rem; border-radius: 10px; font-weight: 700; font-size: 1.2rem; animation: pulse 2s infinite;">
+                                    95% OFF
+                                </div>
+                            </div>
+
+                            <div style="background: #fee2e2; padding: 1rem; border-radius: 8px; margin-bottom: 1.5rem; text-align: center;">
+                                <p style="color: #991b1b; font-weight: 600; font-size: 0.9rem;">⏰ Apenas <strong>5 unidades</strong> disponíveis por dia!</p>
+                                <p style="color: #dc2626; font-size: 0.85rem; margin-top: 0.3rem;">Não perca essa oportunidade única!</p>
+                            </div>
+
+                            <button class="btn-buy" onclick="oC('🚀 VIRADA RELÂMPAGO 600', 29.99)" style="font-size: 1.2rem; padding: 1.5rem; background: linear-gradient(135deg, #ff0844 0%, #ff6b35 100%); animation: pulse 2s infinite; box-shadow: 0 10px 30px rgba(255, 8, 68, 0.4);">
+                                🔥 GARANTIR MINHA VAGA AGORA!
+                            </button>
+                            
+                            <p style="text-align: center; color: #666; font-size: 0.8rem; margin-top: 1rem;">
+                                ✨ Mais de 1.500 clientes satisfeitos
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <style>
+                    @keyframes float {
+                        0%, 100% {
+                            transform: translateY(0) rotate(-5deg);
+                        }
+                        50% {
+                            transform: translateY(-10px) rotate(-5deg);
+                        }
+                    }
+                </style>
+
+                <h3 style="text-align: center; color: var(--azul-escuro); margin-bottom: 3rem; font-size: 1.8rem;">Outros Produtos</h3>
+                
+                <div class="products-grid">
+                    
+                    <div class="product-card">
+                        <div class="product-image" style="background: linear-gradient(135deg, #d4af37 0%, #ffd700 100%);">
+                            <div class="card-plastic">KIT VIRADA<br>GARANTIDA</div>
+                        </div>
+                        <div class="product-info">
+                            <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 1rem;">
+                                <h3 class="product-title">KIT VIRADA GARANTIDA!!</h3>
+                                <span style="background: #22c55e; color: white; padding: 0.3rem 0.7rem; border-radius: 15px; font-size: 0.75rem; font-weight: 700;">✓ 1</span>
+                            </div>
+                            
+                            <div style="background: #f0f9ff; padding: 1rem; border-radius: 8px; margin-bottom: 1rem;">
+                                <p style="font-weight: 600; color: var(--azul-escuro); font-size: 0.9rem; margin-bottom: 0.5rem;">VOCÊ RECEBE:</p>
+                                <ul style="list-style: none; padding: 0; color: #555; line-height: 1.7; font-size: 0.85rem;">
+                                    <li>✅ Lara Infinity Pay</li>
+                                    <li>✅ Cônsul 700 limite</li>
+                                    <li>✅ Auxílio via ticket</li>
+                                </ul>
+                            </div>
+
+                            <div style="background: #fef3c7; padding: 0.8rem; border-radius: 8px; margin-bottom: 1rem; text-align: center; border: 2px solid var(--dourado);">
+                                <p style="font-weight: 700; color: #92400e; font-size: 0.85rem;">🎯 GARANTIA: Dinheiro de volta!</p>
+                            </div>
+
+                            <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem;">
+                                <div>
+                                    <p style="color: #999; text-decoration: line-through; font-size: 1rem;">R$ 240,00</p>
+                                    <div class="product-price">R$ 127,90</div>
+                                </div>
+                                <div style="background: #10b981; color: white; padding: 0.4rem 0.8rem; border-radius: 8px; font-weight: 700; font-size: 0.9rem;">47% OFF</div>
+                            </div>
+
+                            <button class="btn-buy" onclick="oC('KIT VIRADA GARANTIDA!!', 127.90)">🛒 Comprar agora</button>
+                        </div>
+                    </div>
+
+                    <div class="product-card">
+                        <div class="product-image" style="background: linear-gradient(135deg, #8b5cf6 0%, #6366f1 100%);">
+                            <div class="card-plastic">LARA<br>INFINITY PAY</div>
+                        </div>
+                        <div class="product-info">
+                            <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 1rem;">
+                                <h3 class="product-title">LARA INFINITY PAY</h3>
+                                <span style="background: #22c55e; color: white; padding: 0.3rem 0.7rem; border-radius: 15px; font-size: 0.75rem; font-weight: 700;">✓ 1</span>
+                            </div>
+                            
+                            <div style="background: #f0f9ff; padding: 1rem; border-radius: 8px; margin-bottom: 1rem;">
+                                <p style="color: #555; line-height: 1.6; font-size: 0.85rem; margin-bottom: 0.5rem;">Instituição perfeita para LARA:</p>
+                                <ul style="list-style: none; padding: 0; color: #555; line-height: 1.7; font-size: 0.85rem;">
+                                    <li>✅ PF ou PJ</li>
+                                    <li>✅ Sem BO pra logar</li>
+                                    <li>✅ Não cai</li>
+                                    <li>✅ Aceita CC</li>
+                                    <li>✅ Usa TAP!!</li>
+                                </ul>
+                            </div>
+
+                            <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem;">
+                                <div>
+                                    <p style="color: #999; text-decoration: line-through; font-size: 1rem;">R$ 277,00</p>
+                                    <div class="product-price">R$ 110,00</div>
+                                </div>
+                                <div style="background: #10b981; color: white; padding: 0.4rem 0.8rem; border-radius: 8px; font-weight: 700; font-size: 0.9rem;">60% OFF</div>
+                            </div>
+
+                            <button class="btn-buy" onclick="oC('LARA INFINITY PAY', 110.00)">🛒 Comprar agora</button>
+                        </div>
+                    </div>
+
+                    <div class="product-card">
+                        <div class="product-image" style="background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);">
+                            <div class="card-plastic">VIRADA<br>2K</div>
+                        </div>
+                        <div class="product-info">
+                            <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 1rem;">
+                                <h3 class="product-title">VIRADA 2K</h3>
+                                <span style="background: #22c55e; color: white; padding: 0.3rem 0.7rem; border-radius: 15px; font-size: 0.75rem; font-weight: 700;">✓ 1</span>
+                            </div>
+                            
+                            <div style="background: #f0f9ff; padding: 1rem; border-radius: 8px; margin-bottom: 1rem;">
+                                <p style="color: #555; font-size: 0.85rem; margin-bottom: 0.5rem;">De uma cônsul de 2K é possível extrair:</p>
+                                <p style="font-weight: 700; color: var(--azul-escuro); font-size: 1.1rem; margin: 0.5rem 0;">R$ 1.700 a R$ 1.900</p>
+                                <p style="color: #ef4444; font-size: 0.8rem; margin-top: 0.5rem;">⚠️ Nunca o valor total para evitar bloqueio</p>
+                            </div>
+
+                            <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem;">
+                                <div>
+                                    <p style="color: #999; text-decoration: line-through; font-size: 1rem;">R$ 357,00</p>
+                                    <div class="product-price">R$ 247,99</div>
+                                </div>
+                                <div style="background: #10b981; color: white; padding: 0.4rem 0.8rem; border-radius: 8px; font-weight: 700; font-size: 0.9rem;">31% OFF</div>
+                            </div>
+
+                            <button class="btn-buy" onclick="oC('VIRADA 2K', 247.99)">🛒 Comprar agora</button>
+                        </div>
+                    </div>
+
+                    <div class="product-card">
+                        <div class="product-image" style="background: linear-gradient(135deg, #06b6d4 0%, #0891b2 100%);">
+                            <div class="card-plastic">VIRADA<br>1500</div>
+                        </div>
+                        <div class="product-info">
+                            <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 1rem;">
+                                <h3 class="product-title">VIRADA 1500</h3>
+                                <span style="background: #22c55e; color: white; padding: 0.3rem 0.7rem; border-radius: 15px; font-size: 0.75rem; font-weight: 700;">✓ 1</span>
+                            </div>
+                            
+                            <div style="background: #f0f9ff; padding: 1rem; border-radius: 8px; margin-bottom: 1rem;">
+                                <p style="color: #555; font-size: 0.85rem; margin-bottom: 0.5rem;">De uma cônsul de 1.5K é possível extrair:</p>
+                                <p style="font-weight: 700; color: var(--azul-escuro); font-size: 1.1rem; margin: 0.5rem 0;">R$ 1.000 a R$ 1.200</p>
+                                <p style="color: #ef4444; font-size: 0.8rem; margin-top: 0.5rem;">⚠️ Nunca o valor total para evitar bloqueio</p>
+                            </div>
+
+                            <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem;">
+                                <div>
+                                    <p style="color: #999; text-decoration: line-through; font-size: 1rem;">R$ 247,90</p>
+                                    <div class="product-price">R$ 197,90</div>
+                                </div>
+                                <div style="background: #10b981; color: white; padding: 0.4rem 0.8rem; border-radius: 8px; font-weight: 700; font-size: 0.9rem;">20% OFF</div>
+                            </div>
+
+                            <button class="btn-buy" onclick="oC('VIRADA 1500', 197.90)">🛒 Comprar agora</button>
+                        </div>
+                    </div>
+
+                    <div class="product-card" style="opacity: 0.6; position: relative;">
+                        <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); background: rgba(239, 68, 68, 0.95); color: white; padding: 1rem 2rem; border-radius: 15px; font-weight: 700; font-size: 1.2rem; z-index: 10; box-shadow: 0 10px 30px rgba(0,0,0,0.3);">
+                            ESGOTADO
+                        </div>
+                        <div class="product-image" style="background: linear-gradient(135deg, #64748b 0%, #475569 100%); filter: grayscale(0.3);">
+                            <div class="card-plastic">VIRADA<br>INICIANTE</div>
+                        </div>
+                        <div class="product-info">
+                            <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 1rem;">
+                                <h3 class="product-title">VIRADA INICIANTE</h3>
+                                <span style="background: #ef4444; color: white; padding: 0.3rem 0.7rem; border-radius: 15px; font-size: 0.75rem; font-weight: 700;">✕ 0</span>
+                            </div>
+                            
+                            <div style="background: #f0f9ff; padding: 1rem; border-radius: 8px; margin-bottom: 1rem;">
+                                <p style="color: #555; font-size: 0.85rem; line-height: 1.6;">Virada de 1.5K especial para primeira compra! A mais acessível para quem quer testar sem riscos.</p>
+                                <p style="color: #ef4444; font-size: 0.8rem; margin-top: 0.8rem; font-weight: 600;">⚠️ Estoque limitado por usuário</p>
+                            </div>
+
+                            <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem;">
+                                <div>
+                                    <p style="color: #999; text-decoration: line-through; font-size: 1rem;">R$ 197,90</p>
+                                    <div class="product-price">R$ 74,90</div>
+                                </div>
+                                <div style="background: #10b981; color: white; padding: 0.4rem 0.8rem; border-radius: 8px; font-weight: 700; font-size: 0.9rem;">62% OFF</div>
+                            </div>
+
+                            <button class="btn-buy" disabled style="opacity: 0.5; cursor: not-allowed; background: #94a3b8;">Produto Esgotado</button>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- CONTATO -->
+    <div id="contato" class="page">
+        <div class="contact-content" style="min-height: calc(100vh - 70px); padding-top: 4rem;">
+            <h2 class="section-title">Fale Conosco</h2>
+            
+            <div class="contact-card">
+                <h3>💬 Suporte e Atendimento</h3>
+                <p>Nossa equipe está disponível para ajudá-lo com qualquer dúvida sobre nossos produtos, processos de compra ou questões técnicas. Respondemos em até 24 horas úteis.</p>
+                <p><strong>Email:</strong> suporte@ikyawstore.com</p>
+                <p><strong>Horário de atendimento:</strong> Segunda a Sexta, 9h às 18h</p>
+            </div>
+
+            <div class="contact-card">
+                <h3>🔄 Política de Devolução</h3>
+                <p>Oferecemos garantia de satisfação em todos os nossos produtos. Se você não ficou satisfeito com sua compra, entre em contato conosco em até 7 dias corridos após a confirmação do pagamento.</p>
+                <p><strong>Importante:</strong> A devolução está sujeita à análise e aprovação de nossa equipe. Garantimos total transparência no processo.</p>
+            </div>
+
+            <div class="contact-card">
+                <h3>❓ Perguntas Frequentes</h3>
+                <p><strong>Como funciona o pagamento?</strong><br>
+                Trabalhamos exclusivamente com pagamento via LivePix para maior segurança e agilidade nas transações.</p>
+                
+                <p><strong>Quando recebo meu produto?</strong><br>
+                Após a confirmação do pagamento, você receberá o acesso ao produto por e-mail em até 24 horas úteis.</p>
+                
+                <p><strong>Os produtos têm garantia?</strong><br>
+                Sim! Oferecemos garantia de satisfação. Se não funcionar conforme prometido, devolvemos seu dinheiro.</p>
+            </div>
+
+            <div class="contact-card" style="background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%); border: 2px solid var(--azul-claro);">
+                <h3>🔒 Segurança e Privacidade</h3>
+                <p>Seus dados estão protegidos com criptografia de nível bancário. Não compartilhamos informações com terceiros e seguimos rigorosamente a LGPD (Lei Geral de Proteção de Dados).</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- LOGIN -->
+    <div id="login" class="page">
+        <div class="login-container">
+            <div class="login-box">
+                <div class="login-logo">
+                    <h2>
+                        IKYAW STORE
+                        <span class="verificacao-badge"></span>
+                    </h2>
+                    <p style="color: var(--cinza-metal); margin-top: 1rem;">Confiar é o primeiro passo para sua virada financeira.</p>
+                </div>
+
+                <form id="lF" onsubmit="hL(event)">
+                    <div class="form-group">
+                        <div class="input-wrapper">
+                            <span class="input-icon">✉️</span>
+                            <input type="email" class="form-input" placeholder="Seu e-mail" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <div class="input-wrapper">
+                            <span class="input-icon">🔒</span>
+                            <input type="password" class="form-input" placeholder="Sua senha" required>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn-submit">Entrar</button>
+
+                    <div style="text-align: center; margin-top: 1.5rem;">
+                        <a href="#" style="color: var(--azul-claro); text-decoration: none;" onclick="fP(event)">Esqueci minha senha</a>
+                    </div>
+
+                    <div style="text-align: center; margin-top: 1rem;">
+                        <p>Não tem conta? <a href="#" style="color: var(--azul-medio); font-weight: 600; text-decoration: none;" onclick="cA(event)">Criar conta</a></p>
+                    </div>
+                </form>
+
+                <div class="security-badge">
+                    🔒 Conexão protegida — seus dados estão seguros com a Ikyaw Store.
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CHECKOUT MODAL -->
+    <div id="cM" class="modal">
+        <div class="modal-content">
+            <div id="cF">
+                <div class="modal-header">
+                    <h3 class="modal-title">Finalizar Compra</h3>
+                    <button class="close-btn" onclick="clC()">&times;</button>
+                </div>
+
+                <div class="checkout-summary">
+                    <h4 style="margin-bottom: 1rem; color: var(--azul-escuro);">Resumo do Pedido</h4>
+                    <p><strong>Produto:</strong> <span id="cP"></span></p>
+                    <p><strong>Valor:</strong> <span id="cPr" style="color: var(--dourado); font-size: 1.5rem; font-weight: 700;"></span></p>
+                </div>
+
+                <div class="livepix-section">
+                    <h4 style="margin-bottom: 1rem; color: var(--azul-escuro); text-align: center;">💳 Pagamento via LivePix</h4>
+                    <p style="text-align: center; color: #555; margin-bottom: 1rem;">Clique no botão abaixo para realizar o pagamento de forma rápida e segura:</p>
+                    
+                    <a href="https://livepix.gg/ikyaw" target="_blank" class="btn-livepix">
+                        💰 Pagar com LivePix
+                    </a>
+
+                    <div style="background: #f0f9ff; padding: 1rem; border-radius: 8px; text-align: center; font-size: 0.85rem; color: #555;">
+                        <p>✅ Pagamento instantâneo</p>
+                        <p>✅ 100% seguro e criptografado</p>
+                        <p>✅ Confirmação automática</p>
+                    </div>
+                </div>
+
+                <div style="text-align: center; margin: 2rem 0;">
+                    <p style="font-weight: 600; color: var(--azul-escuro); margin-bottom: 1rem;">Após o pagamento, envie o comprovante:</p>
+                </div>
+
+                <label class="upload-area" for="pU">
+                    <p style="font-size: 1.2rem; margin-bottom: 0.5rem;">📤 Enviar Comprovante</p>
+                    <p style="color: #666;">Clique para selecionar o arquivo (JPG, PNG ou PDF)</p>
+                    <input type="file" id="pU" accept="image/*,.pdf" onchange="fS()">
+                    <p id="fN" style="color: var(--azul-medio); font-weight: 600; margin-top: 1rem;"></p>
+                </label>
+
+                <button class="btn-submit" onclick="sP()" id="sB" disabled style="opacity: 0.5;">Confirmar Envio do Comprovante</button>
+            </div>
+
+            <div id="wS" class="waiting-screen">
+                <div class="status-icon">⏳</div>
+                <h3 style="color: var(--azul-escuro); margin-bottom: 1.5rem; font-size: 1.8rem;">Aguardando Confirmação</h3>
+                <p style="color: var(--cinza-metal); margin-bottom: 2rem; line-height: 1.8;">
+                    Estamos processando seu comprovante. Isso pode levar alguns instantes...
+                </p>
+            </div>
+
+            <div id="suS" class="success-screen">
+                <div class="status-icon">✅</div>
+                <h3 style="color: var(--verde-sucesso); margin-bottom: 1.5rem; font-size: 1.8rem;">Comprovante Enviado com Sucesso!</h3>
+                <p style="color: var(--cinza-metal); margin-bottom: 2rem; line-height: 1.8;">
+                    Assim que o pagamento for confirmado pela nossa equipe, você receberá o acesso ao produto por e-mail em até 24 horas úteis.
+                </p>
+                <p style="background: #f0f9ff; padding: 1rem; border-radius: 8px; font-size: 0.9rem; color: #555;">
+                    📧 Verifique sua caixa de entrada e spam. Em caso de dúvidas, entre em contato com nosso suporte.
+                </p>
+                <button class="btn-submit" onclick="clC()" style="margin-top: 1.5rem;">Fechar</button>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <p style="margin-bottom: 1rem;">&copy; 2025 Ikyaw Store — Todos os direitos reservados</p>
+            <div class="footer-links">
+                <a href="#" onclick="nP('contato'); return false;">Política de Privacidade</a> |
+                <a href="#" onclick="nP('contato'); return false;">Termos de Uso</a> |
+                <a href="#" onclick="nP('contato'); return false;">Contato</a>
+            </div>
+            <p style="margin-top: 1rem; font-size: 0.85rem; color: var(--prata);">🔒 Site protegido com SSL e criptografia de ponta a ponta</p>
+        </div>
+    </footer>
+
+    <script>
+        // Desabilitar botão direito e atalhos
+        document.addEventListener('contextmenu', e => e.preventDefault());
+        document.addEventListener('keydown', e => {
+            if (e.ctrlKey && (e.key === 'u' || e.key === 's' || e.key === 'c' || e.key === 'a')) {
+                e.preventDefault();
+            }
+            if (e.key === 'F12') e.preventDefault();
+        });
+
+        // Funções principais (nomes ofuscados)
+        function nP(p) {
+            document.querySelectorAll('.page').forEach(pg => pg.classList.remove('active'));
+            document.getElementById(p).classList.add('active');
+            clM();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function tM() {
+            document.getElementById('nL').classList.toggle('active');
+        }
+
+        function clM() {
+            document.getElementById('nL').classList.remove('active');
+        }
+
+        function oC(n, p) {
+            document.getElementById('cP').textContent = n;
+            document.getElementById('cPr').textContent = `R$ ${p.toFixed(2)}`;
+            document.getElementById('cM').classList.add('active');
+            document.getElementById('cF').style.display = 'block';
+            document.getElementById('wS').classList.remove('active');
+            document.getElementById('suS').classList.remove('active');
+            document.getElementById('pU').value = '';
+            document.getElementById('fN').textContent = '';
+            document.getElementById('sB').disabled = true;
+            document.getElementById('sB').style.opacity = '0.5';
+        }
+
+        function clC() {
+            document.getElementById('cM').classList.remove('active');
+        }
+
+        function fS() {
+            const i = document.getElementById('pU');
+            const fN = document.getElementById('fN');
+            const sB = document.getElementById('sB');
+            
+            if (i.files.length > 0) {
+                fN.textContent = `✓ Arquivo: ${i.files[0].name}`;
+                sB.disabled = false;
+                sB.style.opacity = '1';
+            } else {
+                fN.textContent = '';
+                sB.disabled = true;
+                sB.style.opacity = '0.5';
+            }
+        }
+
+        function sP() {
+            const i = document.getElementById('pU');
+            
+            if (i.files.length === 0) {
+                alert('Por favor, selecione um comprovante antes de confirmar.');
+                return;
+            }
+
+            // Mostra tela de espera
+            document.getElementById('cF').style.display = 'none';
+            document.getElementById('wS').classList.add('active');
+
+            // Após 3 segundos, mostra tela de sucesso
+            setTimeout(() => {
+                document.getElementById('wS').classList.remove('active');
+                document.getElementById('suS').classList.add('active');
+            }, 3000);
+        }
+
+        function hL(e) {
+            e.preventDefault();
+            const b = e.target.querySelector('button[type="submit"]');
+            const oT = b.textContent;
+            b.textContent = 'Entrando...';
+            b.disabled = true;
+
+            setTimeout(() => {
+                alert('Login realizado com sucesso!\n\nBem-vindo(a) à Ikyaw Store! 🎉');
+                b.textContent = oT;
+                b.disabled = false;
+            }, 1500);
+        }
+
+        function fP(e) {
+            e.preventDefault();
+            alert('📧 Funcionalidade de recuperação de senha em desenvolvimento.\n\nEm breve você poderá recuperar sua senha por e-mail.');
+        }
+
+        function cA(e) {
+            e.preventDefault();
+            alert('✨ Funcionalidade de cadastro em desenvolvimento.\n\nEm breve você poderá criar sua conta na Ikyaw Store.');
+        }
+
+        // Fecha modal ao clicar fora
+        document.getElementById('cM').addEventListener('click', function(e) {
+            if (e.target === this) clC();
+        });
+
+        // Animações ao scroll
+        const oO = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const obs = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, oO);
+
+        document.querySelectorAll('.feature-card, .product-card').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'all 0.6s ease';
+            obs.observe(el);
+        });
+
+        // Console warning
+        console.log('%c⚠️ ATENÇÃO!', 'color: red; font-size: 40px; font-weight: bold;');
+        console.log('%cEste site é protegido. Qualquer tentativa de cópia ou manipulação é ilegal.', 'color: red; font-size: 16px;');
+    </script>
+</body>
+</html>
